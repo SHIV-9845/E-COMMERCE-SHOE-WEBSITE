@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportKart Shoes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SportKart</div>
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Search shoes, brand, category..." />
+    </div>
+    <div class="top-actions">
+      <button id="wishlistBtn" class="chip">Wishlist <span id="wishlistCount">0</span></button>
+      <button id="cartBtn" class="chip primary">Cart <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Sports Shoes Mega Store</h1>
+      <p>500+ styles across global and Indian brands for running, training, court, trail and daily performance.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <strong id="statProducts">500+</strong>
+        <span>Products</span>
+      </div>
+      <div class="stat">
+        <strong id="statBrands">30+</strong>
+        <span>Brands</span>
+      </div>
+      <div class="stat">
+        <strong id="statCategories">10+</strong>
+        <span>Categories</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h3>Filters</h3>
+
+      <div class="filter-block">
+        <label class="label">Brands</label>
+        <div id="brandFilters" class="checklist"></div>
+      </div>
+
+      <div class="filter-block">
+        <label class="label">Category</label>
+        <div id="categoryFilters" class="checklist"></div>
+      </div>
+
+      <div class="filter-block">
+        <label class="label">Max Price (INR)</label>
+        <input type="range" id="priceRange" min="1000" max="50000" step="500" value="50000" />
+        <div id="priceRangeValue" class="muted">Up to Rs 50,000</div>
+      </div>
+
+      <button id="clearFilters" class="btn">Clear Filters</button>
+    </aside>
+
+    <section class="content">
+      <div class="toolbar">
+        <div id="resultInfo" class="muted">Loading products...</div>
+        <select id="sortSelect">
+          <option value="relevance">Sort: Relevance</option>
+          <option value="priceLow">Price: Low to High</option>
+          <option value="priceHigh">Price: High to Low</option>
+          <option value="brandAZ">Brand: A to Z</option>
+          <option value="newest">Newest Release</option>
+        </select>
+      </div>
+
+      <div id="productGrid" class="grid"></div>
+
+      <div class="pagination">
+        <button id="prevPage" class="btn">Previous</button>
+        <span id="pageInfo" class="muted"></span>
+        <button id="nextPage" class="btn">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="productModal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close" data-close="productModal">x</button>
+      <div id="productDetails"></div>
+    </div>
+  </div>
+
+  <div id="drawerOverlay" class="drawer-overlay hidden"></div>
+
+  <aside id="cartDrawer" class="drawer">
+    <div class="drawer-head">
+      <h3>My Cart</h3>
+      <button class="close" data-close="cartDrawer">x</button>
+    </div>
+    <div id="cartItems" class="drawer-list"></div>
+    <div class="drawer-foot">
+      <div id="cartTotal" class="total">Total: Rs 0</div>
+      <button id="checkoutBtn" class="btn primary">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <aside id="wishlistDrawer" class="drawer">
+    <div class="drawer-head">
+      <h3>Wishlist</h3>
+      <button class="close" data-close="wishlistDrawer">x</button>
+    </div>
+    <div id="wishlistItems" class="drawer-list"></div>
+  </aside>
+
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close" data-close="checkoutModal">x</button>
+      <h3>Checkout</h3>
+      <form id="checkoutForm" class="checkout-form">
+        <input required name="name" placeholder="Full Name" />
+        <input required name="phone" placeholder="Phone Number" />
+        <input required name="address" placeholder="Address" />
+        <input required name="city" placeholder="City" />
+        <input required name="state" placeholder="State" />
+        <input required name="pincode" placeholder="Pincode" />
+        <select name="payment" required>
+          <option value="">Select Payment Mode</option>
+          <option>Cash on Delivery</option>
+          <option>UPI</option>
+          <option>Credit/Debit Card</option>
+          <option>Net Banking</option>
+        </select>
+        <button class="btn primary" type="submit">Place Order</button>
+      </form>
+      <p class="muted tiny">Demo site: payment/order backend integration not included.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
