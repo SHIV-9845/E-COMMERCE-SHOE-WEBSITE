@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — SportKart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body class="signup-page">
+
+  <!-- Animated Background -->
+  <div class="auth-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="float-icons">
+      <i class="float-icon fa-solid fa-shoe-prints" style="--top:8%;--left:6%;--size:2.2rem;--dur:17s;"></i>
+      <i class="float-icon fa-solid fa-star" style="--top:75%;--left:4%;--size:1.3rem;--dur:13s;animation-delay:-3s;"></i>
+      <i class="float-icon fa-solid fa-shoe-prints" style="--top:15%;--left:90%;--size:1.6rem;--dur:19s;animation-delay:-6s;"></i>
+      <i class="float-icon fa-solid fa-bolt" style="--top:60%;--left:88%;--size:1.4rem;--dur:15s;animation-delay:-9s;"></i>
+      <i class="float-icon fa-solid fa-circle" style="--top:40%;--left:2%;--size:0.7rem;--dur:10s;animation-delay:-2s;"></i>
+      <i class="float-icon fa-solid fa-heart" style="--top:88%;--left:50%;--size:1rem;--dur:16s;animation-delay:-5s;"></i>
+    </div>
+  </div>
+
+  <!-- Auth Wrapper -->
+  <div class="auth-wrapper">
+    <div class="auth-card">
+
+      <!-- Logo -->
+      <a href="index.html" class="auth-logo">
+        <div class="auth-logo-icon">
+          <i class="fa-solid fa-shoe-prints"></i>
+        </div>
+        <span class="auth-logo-text">SportKart</span>
+      </a>
+
+      <!-- Heading -->
+      <div class="auth-heading">
+        <h1>Create Account </h1>
+        <p>Join thousands of sports enthusiasts today</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabEmail" onclick="switchTab('email')">
+          <i class="fa-solid fa-envelope"></i> Email
+        </button>
+        <button class="auth-tab" id="tabPhone" onclick="switchTab('phone')">
+          <i class="fa-solid fa-mobile-screen"></i> Mobile
+        </button>
+      </div>
+
+      <!-- EMAIL PANEL -->
+      <div class="auth-panel active" id="panelEmail">
+        <form id="signupEmailForm" novalidate>
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label class="form-label" for="signupName">Full Name</label>
+            <div class="input-wrap">
+              <i class="input-icon fa-solid fa-user"></i>
+              <input
+                class="form-input"
+                type="text"
+                id="signupName"
+                name="name"
+                placeholder="Rahul Sharma"
+                autocomplete="name"
+              />
+            </div>
+            <div class="field-error" id="signupNameErr">
+              <i class="fa-solid fa-circle-exclamation"></i><span></span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label class="form-label" for="signupEmail">Email Address</label>
+            <div class="input-wrap">
+              <i class="input-icon fa-solid fa-envelope"></i>
+              <input
+                class="form-input"
+                type="email"
+                id="signupEmail"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+              />
+            </div>
+            <div class="field-error" id="signupEmailErr">
+              <i class="fa-solid fa-circle-exclamation"></i><span></span>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label class="form-label" for="signupPassword">Password</label>
+            <div class="input-wrap">
+              <i class="input-icon fa-solid fa-lock"></i>
+              <input
+                class="form-input"
+                type="password"
+                id="signupPassword"
+                name="password"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+              />
+              <button type="button" class="toggle-pass" onclick="togglePass('signupPassword', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <!-- Strength Bar -->
+            <div class="strength-bar" id="strengthBar">
+              <div class="strength-seg" id="seg1"></div>
+              <div class="strength-seg" id="seg2"></div>
+              <div class="strength-seg" id="seg3"></div>
+              <div class="strength-seg" id="seg4"></div>
+            </div>
+            <div class="strength-label" id="strengthLabel">Enter a password</div>
+            <div class="field-error" id="signupPasswordErr">
+              <i class="fa-solid fa-circle-exclamation"></i><span></span>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label class="form-label" for="signupConfirm">Confirm Password</label>
+            <div class="input-wrap">
+              <i class="input-icon fa-solid fa-shield-halved"></i>
+              <input
+                class="form-input"
+                type="password"
+                id="signupConfirm"
+                name="confirm"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+              />
+              <button type="button" class="toggle-pass" onclick="togglePass('signupConfirm', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <div class="field-error" id="signupConfirmErr">
+              <i class="fa-solid fa-circle-exclamation"></i><span></span>
+            </div>
+          </div>
+
+          <button type="submit" class="auth-btn">
+            <span class="btn-text"><i class="fa-solid fa-user-plus"></i> Create Account</span>
+            <div class="spinner"></div>
+          </button>
+
+          <p class="terms-text">
+            By signing up, you agree to our
+            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </p>
+
+        </form>
+      </div>
+
+      <!-- PHONE PANEL -->
+      <div class="auth-panel" id="panelPhone">
+        <form id="signupPhoneForm" novalidate>
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label class="form-label" for="signupPhoneName">Full Name</label>
+            <div class="input-wrap">
+              <i class="input-icon fa-solid fa-user"></i>
+              <input
+                class="form-input"
+                type="text"
+                id="signupPhoneName"
+                name="name"
+                placeholder="Rahul Sharma"
+                autocomplete="name"
+              />
+            </div>
+            <div class="field-error" id="signupPhoneNameErr">
+              <i class="fa-solid fa-circle-exclamation"></i><span></span>
+            </div>
+          </div>
+
+          <!-- Mobile -->
+          <div class="form-group">
+            <label class="form-label" for="signupPhone">Mobile Number</label>
+            <div class="phone-wrap">
+              <div class="phone-prefix">
+                <i class="fa-solid fa-flag"></i> +91
+              </div>
+              <div class="input-wrap">
+                <input
+                  class="form-input"
+                  type="tel"
+                  id="signupPhone"
+                  name="phone"
+                  placeholder="9876543210"
+                  maxlength="10"
+                  autocomplete="tel"
+                />
+              </div>
+            </div>
+            <div class="field-error" id="signupPhoneErr">
+              <i class="fa-solid fa-circle-exclamation"></i><span></span>
+            </div>
+          </div>
+
+          <!-- Email (optional) -->
+          <div class="form-group">
+            <label class="form-label" for="signupPhoneEmail">
+              Email Address <span style="color:rgba(255,255,255,0.3);font-weight:400;">(optional)</span>
+            </label>
+            <div class="input-wrap">
+              <i class="input-icon fa-solid fa-envelope"></i>
+              <input
+                class="form-input"
+                type="email"
+                id="signupPhoneEmail"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label class="form-label" for="signupPhonePass">Password</label>
+            <div class="input-wrap">
+              <i class="input-icon fa-solid fa-lock"></i>
+              <input
+                class="form-input"
+                type="password"
+                id="signupPhonePass"
+                name="password"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+              />
+              <button type="button" class="toggle-pass" onclick="togglePass('signupPhonePass', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <!-- Strength Bar -->
+            <div class="strength-bar">
+              <div class="strength-seg" id="pseg1"></div>
+              <div class="strength-seg" id="pseg2"></div>
+              <div class="strength-seg" id="pseg3"></div>
+              <div class="strength-seg" id="pseg4"></div>
+            </div>
+            <div class="strength-label" id="pStrengthLabel">Enter a password</div>
+            <div class="field-error" id="signupPhonePassErr">
+              <i class="fa-solid fa-circle-exclamation"></i><span></span>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label class="form-label" for="signupPhoneConfirm">Confirm Password</label>
+            <div class="input-wrap">
+              <i class="input-icon fa-solid fa-shield-halved"></i>
+              <input
+                class="form-input"
+                type="password"
+                id="signupPhoneConfirm"
+                name="confirm"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+              />
+              <button type="button" class="toggle-pass" onclick="togglePass('signupPhoneConfirm', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <div class="field-error" id="signupPhoneConfirmErr">
+              <i class="fa-solid fa-circle-exclamation"></i><span></span>
+            </div>
+          </div>
+
+          <button type="submit" class="auth-btn">
+            <span class="btn-text"><i class="fa-solid fa-user-plus"></i> Create Account</span>
+            <div class="spinner"></div>
+          </button>
+
+          <p class="terms-text">
+            By signing up, you agree to our
+            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </p>
+
+        </form>
+      </div>
+
+      <!-- Switch to Login -->
+      <div class="auth-switch">
+        Already have an account? <a href="login.html">Login here</a>
+      </div>
+
+      <!-- Back to Store -->
+      <a href="index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Back to Store
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Account created!</span>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    // ===== TAB SWITCH =====
+    function switchTab(tab) {
+      document.getElementById('tabEmail').classList.toggle('active', tab === 'email');
+      document.getElementById('tabPhone').classList.toggle('active', tab === 'phone');
+      document.getElementById('panelEmail').classList.toggle('active', tab === 'email');
+      document.getElementById('panelPhone').classList.toggle('active', tab === 'phone');
+    }
+
+    // ===== TOGGLE PASSWORD =====
+    function togglePass(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+      }
+    }
+
+    // ===== VALIDATION HELPERS =====
+    function showError(errId, msg) {
+      const el = document.getElementById(errId);
+      if (!el) return;
+      el.querySelector('span').textContent = msg;
+      el.classList.add('show');
+    }
+
+    function clearError(errId) {
+      const el = document.getElementById(errId);
+      if (el) el.classList.remove('show');
+    }
+
+    function setInputState(inputEl, state) {
+      inputEl.classList.remove('error', 'success');
+      if (state) inputEl.classList.add(state);
+    }
+
+    // ===== TOAST =====
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = msg;
+      toast.classList.toggle('error-toast', isError);
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    // ===== SIMULATE LOADING =====
+    function simulateSignup(btn, callback) {
+      btn.classList.add('loading');
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        callback();
+      }, 1800);
+    }
+
+    // ===== PASSWORD STRENGTH =====
+    function checkStrength(password, segs, labelId) {
+      let score = 0;
+      if (password.length >= 8)  score++;
+      if (/[A-Z]/.test(password)) score++;
+      if (/[0-9]/.test(password)) score++;
+      if (/[^A-Za-z0-9]/.test(password)) score++;
+
+      const levels = ['', 'weak', 'fair', 'good', 'strong'];
+      const labels = ['Enter a password', 'Weak', 'Fair', 'Good', 'Strong 💪'];
+      const colors = ['', '#ef4444', '#f97316', '#eab308', '#22c55e'];
+
+      segs.forEach((seg, i) => {
+        seg.className = 'strength-seg';
+        if (i < score) seg.classList.add(levels[score]);
+      });
+
+      const labelEl = document.getElementById(labelId);
+      labelEl.textContent = password ? labels[score] : 'Enter a password';
+      labelEl.style.color = password ? colors[score] : 'rgba(255,255,255,0.45)';
+
+      return score;
+    }
+
+    // Email password strength
+    const emailSegs = [
+      document.getElementById('seg1'),
+      document.getElementById('seg2'),
+      document.getElementById('seg3'),
+      document.getElementById('seg4')
+    ];
+
+    document.getElementById('signupPassword').addEventListener('input', function() {
+      checkStrength(this.value, emailSegs, 'strengthLabel');
+      clearError('signupPasswordErr');
+      setInputState(this, '');
+    });
+
+    // Phone password strength
+    const phoneSegs = [
+      document.getElementById('pseg1'),
+      document.getElementById('pseg2'),
+      document.getElementById('pseg3'),
+      document.getElementById('pseg4')
+    ];
+
+    document.getElementById('signupPhonePass').addEventListener('input', function() {
+      checkStrength(this.value, phoneSegs, 'pStrengthLabel');
+      clearError('signupPhonePassErr');
+      setInputState(this, '');
+    });
+
+    // ===== EMAIL SIGNUP FORM =====
+    document.getElementById('signupEmailForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const name    = document.getElementById('signupName');
+      const email   = document.getElementById('signupEmail');
+      const pass    = document.getElementById('signupPassword');
+      const confirm = document.getElementById('signupConfirm');
+
+      ['signupNameErr','signupEmailErr','signupPasswordErr','signupConfirmErr'].forEach(clearError);
+
+      if (!name.value.trim() || name.value.trim().length < 2) {
+        showError('signupNameErr', 'Please enter your full name (min 2 characters).');
+        setInputState(name, 'error'); valid = false;
+      } else { setInputState(name, 'success'); }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email.value.trim()) {
+        showError('signupEmailErr', 'Email address is required.');
+        setInputState(email, 'error'); valid = false;
+      } else if (!emailRegex.test(email.value.trim())) {
+        showError('signupEmailErr', 'Please enter a valid email address.');
+        setInputState(email, 'error'); valid = false;
+      } else { setInputState(email, 'success'); }
+
+      const score = checkStrength(pass.value, emailSegs, 'strengthLabel');
+      if (!pass.value) {
+        showError('signupPasswordErr', 'Password is required.');
+        setInputState(pass, 'error'); valid = false;
+      } else if (pass.value.length < 6) {
+        showError('signupPasswordErr', 'Password must be at least 6 characters.');
+        setInputState(pass, 'error'); valid = false;
+      } else { setInputState(pass, 'success'); }
+
+      if (!confirm.value) {
+        showError('signupConfirmErr', 'Please confirm your password.');
+        setInputState(confirm, 'error'); valid = false;
+      } else if (confirm.value !== pass.value) {
+        showError('signupConfirmErr', 'Passwords do not match.');
+        setInputState(confirm, 'error'); valid = false;
+      } else { setInputState(confirm, 'success'); }
+
+      if (!valid) return;
+
+      const btn = this.querySelector('.auth-btn');
+      btn.classList.add('loading');
+
+      AuthAPI.signup({
+        name:     name.value.trim(),
+        email:    email.value.trim(),
+        password: pass.value,
+      }).then(res => {
+        btn.classList.remove('loading');
+        if (res.success) {
+          showToast('Account created! Welcome to SportKart 🎉');
+          setTimeout(() => window.location.href = 'index.html', 1400);
+        } else {
+          showToast(res.message || 'Signup failed. Please try again.', true);
+        }
+      }).catch(() => {
+        btn.classList.remove('loading');
+        showToast('Server se connect nahi ho pa raha. XAMPP check karo.', true);
+      });
+    });
+
+    // ===== PHONE SIGNUP FORM =====
+    document.getElementById('signupPhoneForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const name    = document.getElementById('signupPhoneName');
+      const phone   = document.getElementById('signupPhone');
+      const pass    = document.getElementById('signupPhonePass');
+      const confirm = document.getElementById('signupPhoneConfirm');
+
+      ['signupPhoneNameErr','signupPhoneErr','signupPhonePassErr','signupPhoneConfirmErr'].forEach(clearError);
+
+      if (!name.value.trim() || name.value.trim().length < 2) {
+        showError('signupPhoneNameErr', 'Please enter your full name (min 2 characters).');
+        setInputState(name, 'error'); valid = false;
+      } else { setInputState(name, 'success'); }
+
+      const phoneRegex = /^[6-9]\d{9}$/;
+      if (!phone.value.trim()) {
+        showError('signupPhoneErr', 'Mobile number is required.');
+        setInputState(phone, 'error'); valid = false;
+      } else if (!phoneRegex.test(phone.value.trim())) {
+        showError('signupPhoneErr', 'Enter a valid 10-digit Indian mobile number.');
+        setInputState(phone, 'error'); valid = false;
+      } else { setInputState(phone, 'success'); }
+
+      const score = checkStrength(pass.value, phoneSegs, 'pStrengthLabel');
+      if (!pass.value) {
+        showError('signupPhonePassErr', 'Password is required.');
+        setInputState(pass, 'error'); valid = false;
+      } else if (pass.value.length < 6) {
+        showError('signupPhonePassErr', 'Password must be at least 6 characters.');
+        setInputState(pass, 'error'); valid = false;
+      } else { setInputState(pass, 'success'); }
+
+      if (!confirm.value) {
+        showError('signupPhoneConfirmErr', 'Please confirm your password.');
+        setInputState(confirm, 'error'); valid = false;
+      } else if (confirm.value !== pass.value) {
+        showError('signupPhoneConfirmErr', 'Passwords do not match.');
+        setInputState(confirm, 'error'); valid = false;
+      } else { setInputState(confirm, 'success'); }
+
+      if (!valid) return;
+
+      const btn = this.querySelector('.auth-btn');
+      btn.classList.add('loading');
+
+      const phoneVal = phone.value.trim();
+      const emailVal = document.getElementById('signupPhoneEmail').value.trim();
+
+      AuthAPI.signup({
+        name:     name.value.trim(),
+        phone:    phoneVal,
+        email:    emailVal || undefined,
+        password: pass.value,
+      }).then(res => {
+        btn.classList.remove('loading');
+        if (res.success) {
+          showToast('Account created! Welcome to SportKart 🎉');
+          setTimeout(() => window.location.href = 'index.html', 1400);
+        } else {
+          showToast(res.message || 'Signup failed. Please try again.', true);
+        }
+      }).catch(() => {
+        btn.classList.remove('loading');
+        showToast('Server se connect nahi ho pa raha. XAMPP check karo.', true);
+      });
+    });
+
+    // ===== SOCIAL LOGIN =====
+    function socialLogin(provider) {
+      showToast(`${provider} signup coming soon!`, true);
+    }
+
+    // ===== LIVE CLEAR ERRORS =====
+    ['signupName','signupEmail','signupConfirm','signupPhoneName','signupPhoneConfirm'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', function() {
+        clearError(id + 'Err');
+        setInputState(this, '');
+      });
+    });
+
+    document.getElementById('signupPhone').addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').slice(0, 10);
+      clearError('signupPhoneErr');
+      setInputState(this, '');
+    });
+  </script>
+</body>
+</html>

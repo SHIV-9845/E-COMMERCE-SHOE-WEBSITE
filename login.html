@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — SportKart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="auth-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="float-icons">
+      <i class="float-icon fa-solid fa-shoe-prints" style="--top:10%;--left:8%;--size:2rem;--dur:18s;"></i>
+      <i class="float-icon fa-solid fa-shoe-prints" style="--top:70%;--left:5%;--size:1.4rem;--dur:14s;animation-delay:-4s;"></i>
+      <i class="float-icon fa-solid fa-star" style="--top:20%;--left:88%;--size:1.2rem;--dur:16s;animation-delay:-2s;"></i>
+      <i class="float-icon fa-solid fa-shoe-prints" style="--top:85%;--left:80%;--size:1.8rem;--dur:20s;animation-delay:-7s;"></i>
+      <i class="float-icon fa-solid fa-bolt" style="--top:50%;--left:92%;--size:1.3rem;--dur:12s;animation-delay:-5s;"></i>
+      <i class="float-icon fa-solid fa-circle" style="--top:35%;--left:3%;--size:0.8rem;--dur:11s;animation-delay:-9s;"></i>
+    </div>
+  </div>
+
+  <!-- Auth Wrapper -->
+  <div class="auth-wrapper">
+    <div class="auth-card">
+
+      <!-- Logo -->
+      <a href="index.html" class="auth-logo">
+        <div class="auth-logo-icon">
+          <i class="fa-solid fa-shoe-prints"></i>
+        </div>
+        <span class="auth-logo-text">SportKart</span>
+      </a>
+
+      <!-- Heading -->
+      <div class="auth-heading">
+        <h1>Welcome Back 👋</h1>
+        <p>Login to your account to continue shopping</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabEmail" onclick="switchTab('email')">
+          <i class="fa-solid fa-envelope"></i> Email
+        </button>
+        <button class="auth-tab" id="tabPhone" onclick="switchTab('phone')">
+          <i class="fa-solid fa-mobile-screen"></i> Mobile
+        </button>
+      </div>
+
+      <!-- EMAIL PANEL -->
+      <div class="auth-panel active" id="panelEmail">
+        <form id="loginEmailForm" novalidate>
+
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address</label>
+            <div class="input-wrap">
+              <i class="input-icon fa-solid fa-envelope"></i>
+              <input
+                class="form-input"
+                type="email"
+                id="loginEmail"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+              />
+            </div>
+            <div class="field-error" id="loginEmailErr">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <div class="input-wrap">
+              <i class="input-icon fa-solid fa-lock"></i>
+              <input
+                class="form-input"
+                type="password"
+                id="loginPassword"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+              <button type="button" class="toggle-pass" onclick="togglePass('loginPassword', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <div class="field-error" id="loginPasswordErr">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="remember-wrap">
+              <input type="checkbox" id="rememberMe" />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="auth-btn">
+            <span class="btn-text"><i class="fa-solid fa-right-to-bracket"></i> Login</span>
+            <div class="spinner"></div>
+          </button>
+
+        </form>
+      </div>
+
+      <!-- PHONE PANEL -->
+      <div class="auth-panel" id="panelPhone">
+        <form id="loginPhoneForm" novalidate>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPhone">Mobile Number</label>
+            <div class="phone-wrap">
+              <div class="phone-prefix">
+                <i class="fa-solid fa-flag"></i> +91
+              </div>
+              <div class="input-wrap">
+                <input
+                  class="form-input"
+                  type="tel"
+                  id="loginPhone"
+                  name="phone"
+                  placeholder="9876543210"
+                  maxlength="10"
+                  autocomplete="tel"
+                />
+              </div>
+            </div>
+            <div class="field-error" id="loginPhoneErr">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPhonePass">Password</label>
+            <div class="input-wrap">
+              <i class="input-icon fa-solid fa-lock"></i>
+              <input
+                class="form-input"
+                type="password"
+                id="loginPhonePass"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+              <button type="button" class="toggle-pass" onclick="togglePass('loginPhonePass', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <div class="field-error" id="loginPhonePassErr">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="remember-wrap">
+              <input type="checkbox" />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="auth-btn">
+            <span class="btn-text"><i class="fa-solid fa-right-to-bracket"></i> Login</span>
+            <div class="spinner"></div>
+          </button>
+
+        </form>
+      </div>
+
+      <!-- Switch to Signup -->
+      <div class="auth-switch">
+        Don't have an account? <a href="signup.html">Create one</a>
+      </div>
+
+      <!-- Back to Store -->
+      <a href="index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Back to Store
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Login successful!</span>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    // ===== TAB SWITCH =====
+    function switchTab(tab) {
+      document.getElementById('tabEmail').classList.toggle('active', tab === 'email');
+      document.getElementById('tabPhone').classList.toggle('active', tab === 'phone');
+      document.getElementById('panelEmail').classList.toggle('active', tab === 'email');
+      document.getElementById('panelPhone').classList.toggle('active', tab === 'phone');
+    }
+
+    // ===== TOGGLE PASSWORD =====
+    function togglePass(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+      }
+    }
+
+    // ===== VALIDATION HELPERS =====
+    function showError(errId, msg) {
+      const el = document.getElementById(errId);
+      el.querySelector('span').textContent = msg;
+      el.classList.add('show');
+    }
+
+    function clearError(errId) {
+      const el = document.getElementById(errId);
+      el.classList.remove('show');
+    }
+
+    function setInputState(inputEl, state) {
+      inputEl.classList.remove('error', 'success');
+      if (state) inputEl.classList.add(state);
+    }
+
+    // ===== TOAST =====
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = msg;
+      toast.classList.toggle('error-toast', isError);
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    // ===== SIMULATE LOADING =====
+    function simulateLogin(btn, callback) {
+      btn.classList.add('loading');
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        callback();
+      }, 1600);
+    }
+
+    // ===== EMAIL FORM =====
+    document.getElementById('loginEmailForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const email = document.getElementById('loginEmail');
+      const pass  = document.getElementById('loginPassword');
+
+      clearError('loginEmailErr');
+      clearError('loginPasswordErr');
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email.value.trim()) {
+        showError('loginEmailErr', 'Email address is required.');
+        setInputState(email, 'error');
+        valid = false;
+      } else if (!emailRegex.test(email.value.trim())) {
+        showError('loginEmailErr', 'Please enter a valid email address.');
+        setInputState(email, 'error');
+        valid = false;
+      } else {
+        setInputState(email, 'success');
+      }
+
+      if (!pass.value) {
+        showError('loginPasswordErr', 'Password is required.');
+        setInputState(pass, 'error');
+        valid = false;
+      } else if (pass.value.length < 6) {
+        showError('loginPasswordErr', 'Password must be at least 6 characters.');
+        setInputState(pass, 'error');
+        valid = false;
+      } else {
+        setInputState(pass, 'success');
+      }
+
+      if (!valid) return;
+
+      const btn = this.querySelector('.auth-btn');
+      btn.classList.add('loading');
+
+      AuthAPI.login({
+        email:    email.value.trim(),
+        password: pass.value,
+      }).then(res => {
+        btn.classList.remove('loading');
+        if (res.success) {
+          showToast('Login successful! Redirecting...');
+          setTimeout(() => window.location.href = 'index.html', 1200);
+        } else {
+          showToast(res.message || 'Invalid credentials.', true);
+        }
+      }).catch(() => {
+        btn.classList.remove('loading');
+        showToast('Server se connect nahi ho pa raha. XAMPP check karo.', true);
+      });
+    });
+
+    // ===== PHONE FORM =====
+    document.getElementById('loginPhoneForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const phone = document.getElementById('loginPhone');
+      const pass  = document.getElementById('loginPhonePass');
+
+      clearError('loginPhoneErr');
+      clearError('loginPhonePassErr');
+
+      const phoneRegex = /^[6-9]\d{9}$/;
+      if (!phone.value.trim()) {
+        showError('loginPhoneErr', 'Mobile number is required.');
+        setInputState(phone, 'error');
+        valid = false;
+      } else if (!phoneRegex.test(phone.value.trim())) {
+        showError('loginPhoneErr', 'Enter a valid 10-digit Indian mobile number.');
+        setInputState(phone, 'error');
+        valid = false;
+      } else {
+        setInputState(phone, 'success');
+      }
+
+      if (!pass.value) {
+        showError('loginPhonePassErr', 'Password is required.');
+        setInputState(pass, 'error');
+        valid = false;
+      } else if (pass.value.length < 6) {
+        showError('loginPhonePassErr', 'Password must be at least 6 characters.');
+        setInputState(pass, 'error');
+        valid = false;
+      } else {
+        setInputState(pass, 'success');
+      }
+
+      if (!valid) return;
+
+      const btn = this.querySelector('.auth-btn');
+      btn.classList.add('loading');
+
+      AuthAPI.login({
+        phone:    phone.value.trim(),
+        password: pass.value,
+      }).then(res => {
+        btn.classList.remove('loading');
+        if (res.success) {
+          showToast('Login successful! Redirecting...');
+          setTimeout(() => window.location.href = 'index.html', 1200);
+        } else {
+          showToast(res.message || 'Invalid credentials.', true);
+        }
+      }).catch(() => {
+        btn.classList.remove('loading');
+        showToast('Server se connect nahi ho pa raha. XAMPP check karo.', true);
+      });
+    });
+
+    // ===== SOCIAL LOGIN =====
+    function socialLogin(provider) {
+      showToast(`${provider} login coming soon!`, true);
+    }
+
+    // ===== LIVE VALIDATION =====
+    document.getElementById('loginEmail').addEventListener('input', function() {
+      clearError('loginEmailErr');
+      setInputState(this, '');
+    });
+    document.getElementById('loginPassword').addEventListener('input', function() {
+      clearError('loginPasswordErr');
+      setInputState(this, '');
+    });
+    document.getElementById('loginPhone').addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').slice(0, 10);
+      clearError('loginPhoneErr');
+      setInputState(this, '');
+    });
+    document.getElementById('loginPhonePass').addEventListener('input', function() {
+      clearError('loginPhonePassErr');
+      setInputState(this, '');
+    });
+  </script>
+</body>
+</html>
