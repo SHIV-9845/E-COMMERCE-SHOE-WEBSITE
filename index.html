@@ -6,36 +6,55 @@
   <title>SportKart Shoes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">SportKart</div>
+    <div class="brand">
+      <i class="fa-solid fa-shoe-prints brand-icon"></i>
+      SportKart
+    </div>
     <div class="search-wrap">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
       <input id="searchInput" type="text" placeholder="Search shoes, brand, category..." />
     </div>
     <div class="top-actions">
-      <button id="wishlistBtn" class="chip">Wishlist <span id="wishlistCount">0</span></button>
-      <button id="cartBtn" class="chip primary">Cart <span id="cartCount">0</span></button>
+      <a href="login.html" class="chip btn" id="loginBtn">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </a>
+      <button id="wishlistBtn" class="chip">
+        <i class="fa-regular fa-heart"></i>
+        Wishlist <span id="wishlistCount" class="badge">0</span>
+      </button>
+      <button id="cartBtn" class="chip primary">
+        <i class="fa-solid fa-bag-shopping"></i>
+        Cart <span id="cartCount" class="badge">0</span>
+      </button>
     </div>
   </header>
 
   <section class="hero">
-    <div>
-      <h1>Sports Shoes Mega Store</h1>
+    <div class="hero-text">
+      <div class="hero-badge"><i class="fa-solid fa-bolt"></i> Mega Sale — Up to 50% Off</div>
+      <h1>Sports Shoes <span class="hero-highlight">Mega Store</span></h1>
       <p>500+ styles across global and Indian brands for running, training, court, trail and daily performance.</p>
+      <a href="#productGrid" class="hero-cta"><i class="fa-solid fa-arrow-down"></i> Shop Now</a>
     </div>
     <div class="hero-stats">
       <div class="stat">
+        <i class="fa-solid fa-box-open stat-icon"></i>
         <strong id="statProducts">500+</strong>
         <span>Products</span>
       </div>
       <div class="stat">
+        <i class="fa-solid fa-tags stat-icon"></i>
         <strong id="statBrands">30+</strong>
         <span>Brands</span>
       </div>
       <div class="stat">
+        <i class="fa-solid fa-layer-group stat-icon"></i>
         <strong id="statCategories">10+</strong>
         <span>Categories</span>
       </div>
@@ -44,32 +63,32 @@
 
   <main class="layout">
     <aside class="sidebar">
-      <h3>Filters</h3>
+      <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
 
       <div class="filter-block">
-        <label class="label">Brands</label>
+        <label class="label"><i class="fa-solid fa-copyright"></i> Brands</label>
         <div id="brandFilters" class="checklist"></div>
       </div>
 
       <div class="filter-block">
-        <label class="label">Category</label>
+        <label class="label"><i class="fa-solid fa-list"></i> Category</label>
         <div id="categoryFilters" class="checklist"></div>
       </div>
 
       <div class="filter-block">
-        <label class="label">Max Price (INR)</label>
+        <label class="label"><i class="fa-solid fa-indian-rupee-sign"></i> Max Price (INR)</label>
         <input type="range" id="priceRange" min="1000" max="50000" step="500" value="50000" />
-        <div id="priceRangeValue" class="muted">Up to Rs 50,000</div>
+        <div id="priceRangeValue" class="muted">Up to ₹50,000</div>
       </div>
 
-      <button id="clearFilters" class="btn">Clear Filters</button>
+      <button id="clearFilters" class="btn btn-clear"><i class="fa-solid fa-rotate-left"></i> Clear Filters</button>
     </aside>
 
     <section class="content">
       <div class="toolbar">
-        <div id="resultInfo" class="muted">Loading products...</div>
+        <div id="resultInfo" class="muted"><i class="fa-solid fa-filter"></i> Loading products...</div>
         <select id="sortSelect">
-          <option value="relevance">Sort: Relevance</option>
+          <option value="relevance"><i class="fa-solid fa-star"></i> Sort: Relevance</option>
           <option value="priceLow">Price: Low to High</option>
           <option value="priceHigh">Price: High to Low</option>
           <option value="brandAZ">Brand: A to Z</option>
@@ -80,16 +99,16 @@
       <div id="productGrid" class="grid"></div>
 
       <div class="pagination">
-        <button id="prevPage" class="btn">Previous</button>
+        <button id="prevPage" class="btn"><i class="fa-solid fa-chevron-left"></i> Previous</button>
         <span id="pageInfo" class="muted"></span>
-        <button id="nextPage" class="btn">Next</button>
+        <button id="nextPage" class="btn">Next <i class="fa-solid fa-chevron-right"></i></button>
       </div>
     </section>
   </main>
 
   <div id="productModal" class="modal hidden">
     <div class="modal-box">
-      <button class="close" data-close="productModal">x</button>
+      <button class="close" data-close="productModal"><i class="fa-solid fa-xmark"></i></button>
       <div id="productDetails"></div>
     </div>
   </div>
@@ -98,48 +117,140 @@
 
   <aside id="cartDrawer" class="drawer">
     <div class="drawer-head">
-      <h3>My Cart</h3>
-      <button class="close" data-close="cartDrawer">x</button>
+      <h3><i class="fa-solid fa-bag-shopping"></i> My Cart</h3>
+      <button class="close" data-close="cartDrawer"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div id="cartItems" class="drawer-list"></div>
     <div class="drawer-foot">
-      <div id="cartTotal" class="total">Total: Rs 0</div>
+      <div id="cartTotal" class="total">Total: ₹0</div>
       <button id="checkoutBtn" class="btn primary">Proceed to Checkout</button>
     </div>
   </aside>
 
   <aside id="wishlistDrawer" class="drawer">
     <div class="drawer-head">
-      <h3>Wishlist</h3>
-      <button class="close" data-close="wishlistDrawer">x</button>
+      <h3><i class="fa-regular fa-heart"></i> Wishlist</h3>
+      <button class="close" data-close="wishlistDrawer"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div id="wishlistItems" class="drawer-list"></div>
   </aside>
 
   <div id="checkoutModal" class="modal hidden">
     <div class="modal-box">
-      <button class="close" data-close="checkoutModal">x</button>
-      <h3>Checkout</h3>
+      <button class="close" data-close="checkoutModal"><i class="fa-solid fa-xmark"></i></button>
+      <h3><i class="fa-solid fa-truck-fast"></i> Checkout</h3>
       <form id="checkoutForm" class="checkout-form">
-        <input required name="name" placeholder="Full Name" />
-        <input required name="phone" placeholder="Phone Number" />
-        <input required name="address" placeholder="Address" />
-        <input required name="city" placeholder="City" />
-        <input required name="state" placeholder="State" />
-        <input required name="pincode" placeholder="Pincode" />
-        <select name="payment" required>
-          <option value="">Select Payment Mode</option>
-          <option>Cash on Delivery</option>
-          <option>UPI</option>
-          <option>Credit/Debit Card</option>
-          <option>Net Banking</option>
-        </select>
-        <button class="btn primary" type="submit">Place Order</button>
+        <div class="form-group">
+          <i class="fa-solid fa-user form-icon"></i>
+          <input required name="name" placeholder="Full Name" />
+        </div>
+        <div class="form-group">
+          <i class="fa-solid fa-phone form-icon"></i>
+          <input required name="phone" placeholder="Phone Number" />
+        </div>
+        <div class="form-group">
+          <i class="fa-solid fa-location-dot form-icon"></i>
+          <input required name="address" placeholder="Address" />
+        </div>
+        <div class="form-group">
+          <i class="fa-solid fa-city form-icon"></i>
+          <input required name="city" placeholder="City" />
+        </div>
+        <div class="form-group">
+          <i class="fa-solid fa-map form-icon"></i>
+          <input required name="state" placeholder="State" />
+        </div>
+        <div class="form-group">
+          <i class="fa-solid fa-hashtag form-icon"></i>
+          <input required name="pincode" placeholder="Pincode" />
+        </div>
+        <div class="form-group">
+          <i class="fa-solid fa-credit-card form-icon"></i>
+          <select name="payment" required>
+            <option value="">Select Payment Mode</option>
+            <option>Cash on Delivery</option>
+            <option>UPI</option>
+            <option>Credit/Debit Card</option>
+            <option>Net Banking</option>
+          </select>
+        </div>
+        <button class="btn primary" type="submit"><i class="fa-solid fa-check"></i> Place Order</button>
       </form>
-      <p class="muted tiny">Demo site: payment/order backend integration not included.</p>
+      <p class="muted tiny"><i class="fa-solid fa-circle-info"></i> Demo site: payment/order backend integration not included.</p>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Dialog -->
+  <div id="logoutDialog" class="logout-overlay hidden">
+    <div class="logout-box">
+      <div class="logout-icon">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </div>
+      <h3 class="logout-title">Logout</h3>
+      <p class="logout-msg">Are you sure you want to log out?</p>
+      <div class="logout-actions">
+        <button id="logoutCancel" class="logout-btn logout-btn-cancel">
+          <i class="fa-solid fa-xmark"></i> Cancel
+        </button>
+        <button id="logoutConfirm" class="logout-btn logout-btn-confirm">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
     </div>
   </div>
 
   <script src="script.js"></script>
+  <script>
+    // ── Logout Dialog ──────────────────────────────────────────
+    (function () {
+      const user     = JSON.parse(localStorage.getItem('sportkart-user') || 'null');
+      const loginBtn = document.getElementById('loginBtn');
+      const dialog   = document.getElementById('logoutDialog');
+      const cancelBtn  = document.getElementById('logoutCancel');
+      const confirmBtn = document.getElementById('logoutConfirm');
+
+      if (user && loginBtn) {
+        // Show user name on button
+        const display = user.name || user.email || (user.phone ? '+91 ' + user.phone : 'Account');
+        loginBtn.innerHTML = `<i class="fa-solid fa-circle-user"></i> ${display.split(' ')[0]} <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;opacity:0.7;"></i>`;
+        loginBtn.href  = '#';
+        loginBtn.title = 'Account options';
+
+        // Open dialog on click
+        loginBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          dialog.classList.remove('hidden');
+          // Trigger animation
+          requestAnimationFrame(() => dialog.querySelector('.logout-box').classList.add('show'));
+        });
+      }
+
+      // Close helpers
+      function closeDialog() {
+        const box = dialog.querySelector('.logout-box');
+        box.classList.remove('show');
+        setTimeout(() => dialog.classList.add('hidden'), 220);
+      }
+
+      // Cancel
+      cancelBtn.addEventListener('click', closeDialog);
+
+      // Click backdrop
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) closeDialog();
+      });
+
+      // Escape key
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !dialog.classList.contains('hidden')) closeDialog();
+      });
+
+      // Confirm logout
+      confirmBtn.addEventListener('click', function () {
+        localStorage.removeItem('sportkart-user');
+        window.location.href = 'login.html';
+      });
+    })();
+  </script>
 </body>
 </html>
