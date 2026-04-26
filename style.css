@@ -404,6 +404,34 @@ button:active, .btn:active { transform: translateY(0); }
   color: var(--text);
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
+  /* push Clear button to the right */
+  justify-content: space-between;
+}
+
+/* Clear filter inline button next to "Filters" heading */
+.btn-clear-inline {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1.5px solid #fed7d7;
+  background: #fff5f5;
+  color: #e53e3e;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.btn-clear-inline:hover {
+  background: #fee2e2;
+  border-color: #fc8181;
+  color: #c53030;
+  transform: translateY(-1px);
 }
 
 .filter-block { margin-bottom: 20px; }

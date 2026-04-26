@@ -24,6 +24,9 @@
       <a href="login.html" class="chip btn" id="loginBtn">
         <i class="fa-solid fa-right-to-bracket"></i> Login
       </a>
+      <button id="myOrdersBtn" class="chip" style="display:none;">
+        <i class="fa-solid fa-box-open"></i> Orders
+      </button>
       <button id="wishlistBtn" class="chip">
         <i class="fa-regular fa-heart"></i>
         Wishlist <span id="wishlistCount" class="badge">0</span>
@@ -63,7 +66,7 @@
 
   <main class="layout">
     <aside class="sidebar">
-      <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+      <h3><i class="fa-solid fa-sliders"></i> Filters <button id="clearFilters" class="btn-clear-inline" title="Clear all filters"><i class="fa-solid fa-rotate-left"></i> Clear</button></h3>
 
       <div class="filter-block">
         <label class="label"><i class="fa-solid fa-copyright"></i> Brands</label>
@@ -81,7 +84,7 @@
         <div id="priceRangeValue" class="muted">Up to ₹50,000</div>
       </div>
 
-      <button id="clearFilters" class="btn btn-clear"><i class="fa-solid fa-rotate-left"></i> Clear Filters</button>
+
     </aside>
 
     <section class="content">
@@ -176,7 +179,15 @@
         </div>
         <button class="btn primary" type="submit"><i class="fa-solid fa-check"></i> Place Order</button>
       </form>
-      <p class="muted tiny"><i class="fa-solid fa-circle-info"></i> Demo site: payment/order backend integration not included.</p>
+    </div>
+  </div>
+
+  <!-- My Orders Modal -->
+  <div id="ordersModal" class="modal hidden">
+    <div class="modal-box" style="max-width:720px;width:95%;">
+      <button class="close" data-close="ordersModal"><i class="fa-solid fa-xmark"></i></button>
+      <h3 style="margin-bottom:18px;"><i class="fa-solid fa-box-open"></i> My Orders</h3>
+      <div id="ordersList" style="max-height:65vh;overflow-y:auto;padding-right:4px;"></div>
     </div>
   </div>
 
@@ -199,7 +210,80 @@
     </div>
   </div>
 
+  <script src="api.js"></script>
   <script src="script.js"></script>
+  <script>
+  // ── Reusable Styled Dialog System ─────────────────────────
+  const Dialog = {
+    // Simple info/success/error toast-style popup
+    show({ icon = '✅', title = '', message = '', color = '#22c55e' }) {
+      return new Promise(resolve => {
+        const el = document.createElement('div');
+        el.className = 'logout-overlay';
+        el.style.zIndex = '9999';
+        el.innerHTML = `
+          <div class="logout-box" style="max-width:360px;">
+            <div class="logout-icon" style="background:${color}22;color:${color};font-size:1.6rem;">${icon}</div>
+            <h3 class="logout-title">${title}</h3>
+            <p class="logout-msg">${message}</p>
+            <div class="logout-actions" style="justify-content:center;">
+              <button class="logout-btn logout-btn-confirm" style="background:${color};box-shadow:0 4px 14px ${color}55;min-width:100px;">
+                OK
+              </button>
+            </div>
+          </div>`;
+        document.body.appendChild(el);
+        requestAnimationFrame(() => el.querySelector('.logout-box').classList.add('show'));
+        el.querySelector('button').addEventListener('click', () => {
+          el.querySelector('.logout-box').classList.remove('show');
+          setTimeout(() => { el.remove(); resolve(); }, 220);
+        });
+        el.addEventListener('click', e => {
+          if (e.target === el) {
+            el.querySelector('.logout-box').classList.remove('show');
+            setTimeout(() => { el.remove(); resolve(); }, 220);
+          }
+        });
+      });
+    },
+
+    // Confirm dialog — returns true/false
+    confirm({ icon = '⚠️', title = '', message = '', confirmText = 'Confirm', cancelText = 'Cancel', confirmColor = '#ef4444' }) {
+      return new Promise(resolve => {
+        const el = document.createElement('div');
+        el.className = 'logout-overlay';
+        el.style.zIndex = '9999';
+        el.innerHTML = `
+          <div class="logout-box" style="max-width:360px;">
+            <div class="logout-icon" style="background:${confirmColor}22;color:${confirmColor};font-size:1.6rem;">${icon}</div>
+            <h3 class="logout-title">${title}</h3>
+            <p class="logout-msg">${message}</p>
+            <div class="logout-actions">
+              <button class="logout-btn logout-btn-cancel" id="dlgCancel">
+                <i class="fa-solid fa-xmark"></i> ${cancelText}
+              </button>
+              <button class="logout-btn logout-btn-confirm" id="dlgConfirm"
+                style="background:${confirmColor};box-shadow:0 4px 14px ${confirmColor}55;">
+                ${confirmText}
+              </button>
+            </div>
+          </div>`;
+        document.body.appendChild(el);
+        requestAnimationFrame(() => el.querySelector('.logout-box').classList.add('show'));
+
+        function close(val) {
+          el.querySelector('.logout-box').classList.remove('show');
+          setTimeout(() => { el.remove(); resolve(val); }, 220);
+        }
+
+        el.querySelector('#dlgConfirm').addEventListener('click', () => close(true));
+        el.querySelector('#dlgCancel').addEventListener('click',  () => close(false));
+        el.addEventListener('click', e => { if (e.target === el) close(false); });
+      });
+    }
+  };
+  </script>
+
   <script>
     // ── Logout Dialog ──────────────────────────────────────────
     (function () {
@@ -246,11 +330,186 @@
       });
 
       // Confirm logout
-      confirmBtn.addEventListener('click', function () {
+      confirmBtn.addEventListener('click', async function () {
+        // Call backend logout to invalidate session
+        if (typeof AuthAPI !== 'undefined') {
+          try { await AuthAPI.logout(); } catch(e) {}
+        }
         localStorage.removeItem('sportkart-user');
+        localStorage.removeItem('sportkart-token');
+        localStorage.removeItem('sportkart-cart');
+        localStorage.removeItem('sportkart-wishlist');
         window.location.href = 'login.html';
       });
     })();
+  </script>
+
+  <script>
+  // ── My Orders ─────────────────────────────────────────────
+  (function() {
+    const ordersBtn   = document.getElementById('myOrdersBtn');
+    const ordersModal = document.getElementById('ordersModal');
+    const ordersList  = document.getElementById('ordersList');
+
+    // Show Orders button only when logged in
+    if (typeof Auth !== 'undefined' && Auth.isLoggedIn()) {
+      ordersBtn.style.display = '';
+    }
+
+    ordersBtn.addEventListener('click', openOrders);
+
+    // Close via data-close
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('[data-close="ordersModal"]')) {
+        ordersModal.classList.add('hidden');
+      }
+    });
+    ordersModal.addEventListener('click', function(e) {
+      if (e.target === ordersModal) ordersModal.classList.add('hidden');
+    });
+
+    async function openOrders() {
+      ordersModal.classList.remove('hidden');
+      ordersList.innerHTML = '<p style="text-align:center;padding:30px;opacity:0.6;"><i class="fa-solid fa-spinner fa-spin"></i> Loading orders...</p>';
+
+      try {
+        const res = await OrdersAPI.getHistory();
+        if (!res.success) {
+          ordersList.innerHTML = `<p style="text-align:center;padding:20px;color:#ef4444;">${res.message}</p>`;
+          return;
+        }
+        renderOrders(res.orders || []);
+      } catch(e) {
+        ordersList.innerHTML = '<p style="text-align:center;padding:20px;color:#ef4444;">Failed to load orders. Check connection.</p>';
+      }
+    }
+
+    function renderOrders(orders) {
+      if (!orders.length) {
+        ordersList.innerHTML = `
+          <div style="text-align:center;padding:40px 20px;opacity:0.6;">
+            <i class="fa-solid fa-box-open" style="font-size:3rem;margin-bottom:12px;display:block;"></i>
+            <p>No orders yet. Start shopping!</p>
+          </div>`;
+        return;
+      }
+
+      const statusColor = {
+        pending:   '#f59e0b',
+        confirmed: '#3b82f6',
+        shipped:   '#8b5cf6',
+        delivered: '#22c55e',
+        cancelled: '#ef4444',
+      };
+
+      const statusIcon = {
+        pending:   'fa-clock',
+        confirmed: 'fa-circle-check',
+        shipped:   'fa-truck',
+        delivered: 'fa-box-open',
+        cancelled: 'fa-ban',
+      };
+
+      ordersList.innerHTML = orders.map(order => {
+        const canCancel = ['pending', 'confirmed'].includes(order.status);
+        const color     = statusColor[order.status] || '#888';
+        const icon      = statusIcon[order.status]  || 'fa-circle';
+        const date      = new Date(order.created_at).toLocaleDateString('en-IN', {
+          day: '2-digit', month: 'short', year: 'numeric'
+        });
+
+        const itemsHtml = (order.items || []).map(item => `
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+            <img src="${item.image}" alt="${item.title}"
+              style="width:48px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;" />
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:0.82rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</div>
+              <div style="font-size:0.75rem;opacity:0.55;">${item.brand} &nbsp;·&nbsp; Qty: ${item.qty}</div>
+            </div>
+            <div style="font-size:0.85rem;font-weight:600;white-space:nowrap;">₹${Number(item.price_inr).toLocaleString('en-IN')}</div>
+          </div>`).join('');
+
+        return `
+          <div class="order-card" data-order-id="${order.order_id}"
+            style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);
+                   border-radius:14px;padding:18px;margin-bottom:14px;">
+
+            <!-- Order Header -->
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <div>
+                <div style="font-size:0.78rem;opacity:0.5;margin-bottom:2px;">${date}</div>
+                <div style="font-weight:700;font-size:0.95rem;letter-spacing:0.5px;">${order.order_id}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span style="background:${color}22;color:${color};border:1px solid ${color}44;
+                             padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:600;">
+                  <i class="fa-solid ${icon}"></i> ${order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                </span>
+                ${canCancel ? `
+                <button onclick="cancelOrder('${order.order_id}')"
+                  style="background:#ef444422;color:#ef4444;border:1px solid #ef444444;
+                         padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:600;cursor:pointer;">
+                  <i class="fa-solid fa-ban"></i> Cancel
+                </button>` : ''}
+              </div>
+            </div>
+
+            <!-- Items -->
+            <div style="margin-bottom:12px;">${itemsHtml}</div>
+
+            <!-- Footer -->
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+                        padding-top:10px;border-top:1px solid rgba(255,255,255,0.07);">
+              <div style="font-size:0.78rem;opacity:0.5;">
+                <i class="fa-solid fa-location-dot"></i> ${order.city}, ${order.state} — ${order.pincode}
+                &nbsp;·&nbsp; <i class="fa-solid fa-credit-card"></i> ${order.payment_mode}
+              </div>
+              <div style="font-weight:700;font-size:1rem;">
+                Total: ₹${Number(order.total_amount).toLocaleString('en-IN')}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // Cancel order
+    window.cancelOrder = async function(orderId) {
+      const confirmed = await Dialog.confirm({
+        icon: '🚫',
+        title: 'Cancel Order?',
+        message: `Are you sure you want to cancel order <strong>${orderId}</strong>? This cannot be undone.`,
+        confirmText: '<i class="fa-solid fa-ban"></i> Yes, Cancel',
+        cancelText: 'Keep Order',
+        confirmColor: '#ef4444'
+      });
+
+      if (!confirmed) return;
+
+      try {
+        const res = await OrdersAPI.cancel(orderId);
+        if (res.success) {
+          // Update status badge in UI without full reload
+          const card = document.querySelector(`.order-card[data-order-id="${orderId}"]`);
+          if (card) {
+            const statusSpan = card.querySelector('span');
+            if (statusSpan) {
+              statusSpan.style.background = '#ef444422';
+              statusSpan.style.color      = '#ef4444';
+              statusSpan.style.border     = '1px solid #ef444444';
+              statusSpan.innerHTML        = '<i class="fa-solid fa-ban"></i> Cancelled';
+            }
+            const cancelBtn = card.querySelector('button[onclick]');
+            if (cancelBtn) cancelBtn.remove();
+          }
+          await Dialog.show({ icon: '✅', title: 'Order Cancelled', message: `Order <strong>${orderId}</strong> has been cancelled successfully.`, color: '#22c55e' });
+        } else {
+          await Dialog.show({ icon: '❌', title: 'Cannot Cancel', message: res.message || 'Could not cancel this order.', color: '#ef4444' });
+        }
+      } catch(e) {
+        await Dialog.show({ icon: '❌', title: 'Error', message: 'Failed to cancel. Please try again.', color: '#ef4444' });
+      }
+    };
+  })();
   </script>
 </body>
 </html>

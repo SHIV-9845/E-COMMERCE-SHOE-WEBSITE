@@ -311,6 +311,7 @@
     <span id="toastMsg">Account created!</span>
   </div>
 
+  <script src="api.js"></script>
   <script>
     // ===== TAB SWITCH =====
     function switchTab(tab) {
@@ -468,14 +469,23 @@
       if (!valid) return;
 
       const btn = this.querySelector('.auth-btn');
-      simulateSignup(btn, () => {
-        localStorage.setItem('sportkart-user', JSON.stringify({
-          name: name.value.trim(),
-          email: email.value.trim(),
-          method: 'email'
-        }));
-        showToast('Account created! Welcome to SportKart 🎉');
-        setTimeout(() => window.location.href = 'index.html', 1400);
+      btn.classList.add('loading');
+
+      AuthAPI.signup({
+        name:     name.value.trim(),
+        email:    email.value.trim(),
+        password: pass.value,
+      }).then(res => {
+        btn.classList.remove('loading');
+        if (res.success) {
+          showToast('Account created! Welcome to SportKart 🎉');
+          setTimeout(() => window.location.href = 'index.html', 1400);
+        } else {
+          showToast(res.message || 'Signup failed. Please try again.', true);
+        }
+      }).catch(() => {
+        btn.classList.remove('loading');
+        showToast('Server se connect nahi ho pa raha. XAMPP check karo.', true);
       });
     });
 
@@ -525,14 +535,27 @@
       if (!valid) return;
 
       const btn = this.querySelector('.auth-btn');
-      simulateSignup(btn, () => {
-        localStorage.setItem('sportkart-user', JSON.stringify({
-          name: name.value.trim(),
-          phone: phone.value.trim(),
-          method: 'phone'
-        }));
-        showToast('Account created! Welcome to SportKart 🎉');
-        setTimeout(() => window.location.href = 'index.html', 1400);
+      btn.classList.add('loading');
+
+      const phoneVal = phone.value.trim();
+      const emailVal = document.getElementById('signupPhoneEmail').value.trim();
+
+      AuthAPI.signup({
+        name:     name.value.trim(),
+        phone:    phoneVal,
+        email:    emailVal || undefined,
+        password: pass.value,
+      }).then(res => {
+        btn.classList.remove('loading');
+        if (res.success) {
+          showToast('Account created! Welcome to SportKart 🎉');
+          setTimeout(() => window.location.href = 'index.html', 1400);
+        } else {
+          showToast(res.message || 'Signup failed. Please try again.', true);
+        }
+      }).catch(() => {
+        btn.classList.remove('loading');
+        showToast('Server se connect nahi ho pa raha. XAMPP check karo.', true);
       });
     });
 

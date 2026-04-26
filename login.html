@@ -201,6 +201,7 @@
     <span id="toastMsg">Login successful!</span>
   </div>
 
+  <script src="api.js"></script>
   <script>
     // ===== TAB SWITCH =====
     function switchTab(tab) {
@@ -298,11 +299,22 @@
       if (!valid) return;
 
       const btn = this.querySelector('.auth-btn');
-      simulateLogin(btn, () => {
-        // Save to localStorage (demo)
-        localStorage.setItem('sportkart-user', JSON.stringify({ email: email.value.trim(), method: 'email' }));
-        showToast('Login successful! Redirecting...');
-        setTimeout(() => window.location.href = 'index.html', 1200);
+      btn.classList.add('loading');
+
+      AuthAPI.login({
+        email:    email.value.trim(),
+        password: pass.value,
+      }).then(res => {
+        btn.classList.remove('loading');
+        if (res.success) {
+          showToast('Login successful! Redirecting...');
+          setTimeout(() => window.location.href = 'index.html', 1200);
+        } else {
+          showToast(res.message || 'Invalid credentials.', true);
+        }
+      }).catch(() => {
+        btn.classList.remove('loading');
+        showToast('Server se connect nahi ho pa raha. XAMPP check karo.', true);
       });
     });
 
@@ -345,10 +357,22 @@
       if (!valid) return;
 
       const btn = this.querySelector('.auth-btn');
-      simulateLogin(btn, () => {
-        localStorage.setItem('sportkart-user', JSON.stringify({ phone: phone.value.trim(), method: 'phone' }));
-        showToast('Login successful! Redirecting...');
-        setTimeout(() => window.location.href = 'index.html', 1200);
+      btn.classList.add('loading');
+
+      AuthAPI.login({
+        phone:    phone.value.trim(),
+        password: pass.value,
+      }).then(res => {
+        btn.classList.remove('loading');
+        if (res.success) {
+          showToast('Login successful! Redirecting...');
+          setTimeout(() => window.location.href = 'index.html', 1200);
+        } else {
+          showToast(res.message || 'Invalid credentials.', true);
+        }
+      }).catch(() => {
+        btn.classList.remove('loading');
+        showToast('Server se connect nahi ho pa raha. XAMPP check karo.', true);
       });
     });
 

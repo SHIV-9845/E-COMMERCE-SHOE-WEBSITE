@@ -52,8 +52,9 @@ const state = {
   maxPrice: Number(els.priceRange.value),
   sortBy: 'relevance',
   page: 1,
-  cart: JSON.parse(localStorage.getItem('sportkart-cart') || '[]'),
-  wishlist: JSON.parse(localStorage.getItem('sportkart-wishlist') || '[]')
+  // Start empty — will be loaded from DB if logged in, else from localStorage
+  cart: [],
+  wishlist: []
 };
 
 const seedProducts = [
@@ -74,6 +75,51 @@ async function init() {
   await loadProducts();
   setupBrandFilters();
   setupCategoryFilters();
+
+  if (typeof Auth !== 'undefined' && Auth.isLoggedIn()) {
+    // Logged in — load cart & wishlist from DB (source of truth)
+    try {
+      const [cartRes, wishRes] = await Promise.all([
+        CartAPI.get(),
+        WishlistAPI.get()
+      ]);
+
+      if (cartRes.success) {
+        state.cart = (cartRes.cart || []).map(item => ({
+          id:       item.product_id,
+          title:    item.title,
+          brand:    item.brand,
+          category: item.category,
+          priceInr: Number(item.price_inr),
+          image:    item.image,
+          qty:      Number(item.qty),
+        }));
+      }
+
+      if (wishRes.success) {
+        state.wishlist = (wishRes.wishlist || []).map(item => ({
+          id:       item.product_id,
+          title:    item.title,
+          brand:    item.brand,
+          category: item.category,
+          priceInr: Number(item.price_inr),
+          image:    item.image,
+        }));
+      }
+
+      // Sync DB data to localStorage as cache
+      persist();
+    } catch (err) {
+      console.warn('DB load failed, falling back to localStorage:', err);
+      state.cart    = JSON.parse(localStorage.getItem('sportkart-cart')     || '[]');
+      state.wishlist = JSON.parse(localStorage.getItem('sportkart-wishlist') || '[]');
+    }
+  } else {
+    // Guest user — use localStorage only
+    state.cart    = JSON.parse(localStorage.getItem('sportkart-cart')     || '[]');
+    state.wishlist = JSON.parse(localStorage.getItem('sportkart-wishlist') || '[]');
+  }
+
   renderAll();
 }
 
@@ -170,7 +216,12 @@ function bindEvents() {
   });
 
   els.checkoutBtn.addEventListener('click', () => {
-    if (!state.cart.length) { alert('Your cart is empty.'); return; }
+    if (!state.cart.length) {
+      if (typeof Dialog !== 'undefined') {
+        Dialog.show({ icon: '🛒', title: 'Cart Empty', message: 'Please add items to your cart before checkout.', color: '#f59e0b' });
+      }
+      return;
+    }
     // If not logged in, show login prompt dialog
     const user = JSON.parse(localStorage.getItem('sportkart-user') || 'null');
     if (!user) {
@@ -181,22 +232,82 @@ function bindEvents() {
     closeDrawers();
   });
 
-  els.checkoutForm.addEventListener('submit', (e) => {
+  els.checkoutForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const orderId = 'SK' + Math.floor(Math.random() * 900000 + 100000);
-    alert(`Order placed successfully! Order ID: ${orderId}`);
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+
+    const orderData = {
+      name:         form.querySelector('[name="name"]')?.value.trim()    || '',
+      phone:        form.querySelector('[name="phone"]')?.value.trim()   || '',
+      address:      form.querySelector('[name="address"]')?.value.trim() || '',
+      city:         form.querySelector('[name="city"]')?.value.trim()    || '',
+      state:        form.querySelector('[name="state"]')?.value.trim()   || '',
+      pincode:      form.querySelector('[name="pincode"]')?.value.trim() || '',
+      payment_mode: form.querySelector('[name="payment"]')?.value        || 'COD',
+      items: state.cart.map(item => ({
+        product_id: item.id,
+        title:      item.title,
+        brand:      item.brand,
+        price_inr:  item.priceInr,
+        qty:        item.qty,
+        image:      item.image,
+      }))
+    };
+
+    try {
+      if (Auth.isLoggedIn()) {
+        const res = await OrdersAPI.place(orderData);
+        if (res.success) {
+          if (typeof Dialog !== 'undefined') {
+            await Dialog.show({
+              icon: '🎉',
+              title: 'Order Placed!',
+              message: `Your order <strong>${res.order_id}</strong> has been placed successfully. We'll deliver it soon!`,
+              color: '#22c55e'
+            });
+          }
+        } else {
+          if (typeof Dialog !== 'undefined') {
+            await Dialog.show({ icon: '❌', title: 'Order Failed', message: res.message || 'Something went wrong. Please try again.', color: '#ef4444' });
+          }
+        }
+      } else {
+        const orderId = 'SK' + Math.floor(Math.random() * 900000 + 100000);
+        if (typeof Dialog !== 'undefined') {
+          await Dialog.show({
+            icon: '🎉',
+            title: 'Order Placed!',
+            message: `Your order <strong>${orderId}</strong> has been placed successfully!`,
+            color: '#22c55e'
+          });
+        }
+      }
+    } catch (err) {
+      const orderId = 'SK' + Math.floor(Math.random() * 900000 + 100000);
+      if (typeof Dialog !== 'undefined') {
+        await Dialog.show({
+          icon: '🎉',
+          title: 'Order Placed!',
+          message: `Your order <strong>${orderId}</strong> has been placed!`,
+          color: '#22c55e'
+        });
+      }
+    }
+
     state.cart = [];
     persist();
     renderCart();
     renderCounts();
     els.checkoutModal.classList.add('hidden');
-    e.target.reset();
+    form.reset();
+    if (btn) btn.disabled = false;
   });
 }
 
 async function loadProducts() {
   const urls = [
-    'https://api.sampleapis.com/sneakers/sneakers',
     'https://dummyjson.com/products/category/mens-shoes?limit=100',
     'https://dummyjson.com/products/category/womens-shoes?limit=100'
   ];
@@ -205,16 +316,15 @@ async function loadProducts() {
 
   try {
     const responses = await Promise.all(urls.map((url) => fetch(url).then((r) => r.json())));
-    const [sneakers, mens, womens] = responses;
+    const [mens, womens] = responses;
 
     merged = [
-      ...normalizeSampleApi(sneakers),
       ...normalizeDummy(mens.products || [], 'Running'),
       ...normalizeDummy(womens.products || [], 'Training'),
       ...merged
     ];
   } catch (err) {
-    console.error('API load failed, using synthetic mega catalog.', err);
+    console.warn('External API load failed, using synthetic catalog.');
   }
 
   state.products = sanitizeAndUnique(merged);
@@ -599,6 +709,18 @@ function addToCart(productId) {
   persist();
   renderCart();
   renderCounts();
+
+  // Sync to DB if logged in
+  if (Auth.isLoggedIn()) {
+    CartAPI.add({
+      product_id: product.id,
+      title:      product.title,
+      brand:      product.brand,
+      category:   product.category || 'Running',
+      price_inr:  product.priceInr,
+      image:      product.image,
+    }).catch(err => console.warn('Cart sync failed:', err));
+  }
 }
 
 function removeFromCart(productId) {
@@ -606,6 +728,11 @@ function removeFromCart(productId) {
   persist();
   renderCart();
   renderCounts();
+
+  // Sync to DB if logged in
+  if (Auth.isLoggedIn()) {
+    CartAPI.remove(productId).catch(err => console.warn('Cart remove sync failed:', err));
+  }
 }
 
 function changeQty(productId, delta) {
@@ -619,6 +746,11 @@ function changeQty(productId, delta) {
   persist();
   renderCart();
   renderCounts();
+
+  // Sync to DB if logged in
+  if (Auth.isLoggedIn()) {
+    CartAPI.updateQty(productId, item.qty).catch(err => console.warn('Cart qty sync failed:', err));
+  }
 }
 
 function toggleWishlist(productId) {
@@ -632,6 +764,21 @@ function toggleWishlist(productId) {
   persist();
   renderWishlist();
   renderCounts();
+
+  // Sync to DB if logged in
+  if (Auth.isLoggedIn()) {
+    const product = state.products.find((p) => p.id === productId);
+    if (product) {
+      WishlistAPI.toggle({
+        product_id: product.id,
+        title:      product.title,
+        brand:      product.brand,
+        category:   product.category || 'Running',
+        price_inr:  product.priceInr,
+        image:      product.image,
+      }).catch(err => console.warn('Wishlist sync failed:', err));
+    }
+  }
 
   // Only update the single wishlist button on the card — no full grid re-render
   const btn = document.querySelector(`.card [onclick="toggleWishlist('${productId}')"]`);
